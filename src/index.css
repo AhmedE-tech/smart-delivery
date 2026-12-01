@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #f0f2f5;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 4px; }
+
+/* Leaflet fixes for RTL */
+.leaflet-control-zoom { direction: ltr; }
+.leaflet-popup-content-wrapper { direction: rtl; font-family: 'Cairo', sans-serif; }
+.leaflet-popup-content { margin: 8px 12px; }
+
+/* Smooth page transitions */
+.page-enter { opacity: 0; transform: translateY(8px); }
+.page-enter-active { opacity: 1; transform: translateY(0); transition: all 0.2s ease; }
+
+/* Touch feedback */
+.touch-active:active { transform: scale(0.97); transition: transform 0.1s; }
+
+/* Number markers on map */
+.number-marker {
+  background: #1a365d;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.number-marker.delivered {
+  background: #38a169;
+}
+.number-marker.failed {
+  background: #e53e3e;
+}
+.number-marker.start {
+  background: #d69e2e;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+/* Swipe hint animation */
+@keyframes swipeHint {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-20px); }
+}

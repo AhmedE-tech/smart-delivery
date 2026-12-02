@@ -20,6 +20,7 @@ export default function RouteView() {
   const [gettingLocation, setGettingLocation] = useState(false)
   const [sorted, setSorted] = useState(false)
   const [showFailModal, setShowFailModal] = useState<string | null>(null)
+  const [gpsWarning, setGpsWarning] = useState<string | null>(null)
 
   if (!batch || batch.packages.length === 0) {
     return (
@@ -54,7 +55,7 @@ export default function RouteView() {
         setStartLat(30.0444)
         setStartLng(31.2357)
         setGettingLocation(false)
-        alert('تعذر تحديد موقعك. تم استخدام وسط القاهرة كنقطة بداية.')
+        setGpsWarning('تعذر تحديد موقعك الحالي. تم استخدام وسط القاهرة كنقطة بداية. يمكنك تفعيل الـ GPS والمحاولة مرة أخرى.')
       },
       { enableHighAccuracy: true, timeout: 10000 }
     )
@@ -209,6 +210,23 @@ export default function RouteView() {
           {batch.city} · {packages.length} طرد · {geocodedCount} محدد الموقع
         </p>
       </div>
+
+      {/* GPS Warning Banner */}
+      {gpsWarning && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 flex items-start gap-2">
+          <span className="text-amber-500 mt-0.5 shrink-0">⚠️</span>
+          <div className="flex-1">
+            <p className="text-xs text-amber-700">{gpsWarning}</p>
+            <button
+              onClick={() => { setGpsWarning(null); getCurrentLocation() }}
+              className="text-xs font-semibold text-amber-600 mt-1 underline"
+            >
+              إعادة المحاولة
+            </button>
+          </div>
+          <button onClick={() => setGpsWarning(null)} className="text-amber-400 text-lg leading-none">×</button>
+        </div>
+      )}
 
       {/* Step 1: Set Start Location */}
       {!startLat && (
